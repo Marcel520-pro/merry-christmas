@@ -1,0 +1,52 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Manrope:wght@400;500;600;700&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Manrope', sans-serif;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+}
+
+@keyframes snowfall {
+  from { transform: translate3d(0, 0, var(--depth)); }
+  to { transform: translate3d(var(--drift), calc(100svh + 4rem), var(--depth)); }
+}
+
+@keyframes gift-sparkle {
+  from { opacity: 0; transform: translateY(14px) scale(.15); }
+  65% { opacity: 1; transform: translateY(-3px) scale(1.2); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Néon Noël : liseré blanc et halo rouge, sans animation en continu */
+.neon-btn {
+  border: 2px solid #fff;
+  box-shadow: 0 0 8px #ff1744, inset 0 0 8px #ff174466;
+  transition: box-shadow .25s, background-color .25s;
+}
+.neon-btn:enabled:hover { box-shadow: 0 0 14px #ff1744, inset 0 0 10px #ff1744; }
+.neon-btn:disabled { opacity: .55; }
+
+.neon-text { text-shadow: 0 0 6px #fff, 0 0 16px #ff1744, 0 0 36px #ff1744; }

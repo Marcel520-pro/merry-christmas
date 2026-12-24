@@ -1,0 +1,10 @@
+{
+  "description": "Découvrez un joli sapin de Noël décoré, animé par une chute de flocons en 3D pour créer une ambiance festive et immersive.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
